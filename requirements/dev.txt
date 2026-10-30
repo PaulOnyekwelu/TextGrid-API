@@ -1,0 +1,5 @@
+-r base.txt
+
+psycopg2-binary==2.9.13
+flake8==7.5.0
+isort==9.0.2
