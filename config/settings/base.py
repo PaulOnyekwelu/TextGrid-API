@@ -150,5 +150,5 @@ MAILERS = {
     },
 }
 
-CORS_URLS_REGEX = r"^/api/.*$"
+CORS_URLS_REGEX = r"^api/.*$"
 
