@@ -1,0 +1,59 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: ./docker/local/django/Dockerfile
+    volumes:
+      - ./:/app:z
+      - static_volume:/app/staticfiles
+      - media_volume:/app/mediafiles
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./.envs/.local/.django
+      - ./.envs/.local/.postgres
+    depends_on:
+      mailhog:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    command: /start
+    networks:
+      - text-grid-network
+    
+  postgres:
+    build:
+      context: .
+      dockerfile: ./docker/local/postgres/Dockerfile
+    volumes:
+      - local_postgres_data:/var/lib/postgresql
+      - local_postgres_data_backup:/backups
+    env_file:
+      - ./.envs/.local/.postgres
+    networks:
+      - text-grid-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: mailhog
+    ports:
+      - "8025:8025"
+    networks:
+      - text-grid-network
+
+networks:
+  text-grid-network:
+    driver: bridge
+    
+volumes:
+  static_volume:
+  media_volume:
+  local_postgres_data: {}
+  local_postgres_data_backup: {}

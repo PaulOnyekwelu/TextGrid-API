@@ -12,6 +12,6 @@ import os
 from django.core.asgi import get_asgi_application
 
 # TODO: change this in production
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings.dev')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings.local')
 
 application = get_asgi_application()
