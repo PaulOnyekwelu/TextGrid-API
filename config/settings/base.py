@@ -87,6 +87,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 # }
 DATABASES = {"default": env.db("DATABASE_URL")}
 
+AUTH_USER_MODEL = "users.User"
 
 PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
