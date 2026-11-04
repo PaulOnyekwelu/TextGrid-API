@@ -22,6 +22,9 @@ show-logs-postgres:
 show-logs-mailhog:
 	docker compose -f local.yml logs mailhog 
 
+show-logs-nginx:
+	docker compose -f local.yml logs nginx
+
 makemigrations:
 	docker compose -f local.yml run --rm api python manage.py makemigrations
 
