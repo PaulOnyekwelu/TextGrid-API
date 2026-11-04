@@ -17,6 +17,8 @@ services:
         condition: service_started
       postgres:
         condition: service_healthy
+      redis: 
+        condition: service_started
     command: /start
     networks:
       - text-grid-network
@@ -47,6 +49,46 @@ services:
     networks:
       - text-grid-network
 
+  redis:
+    image: redis:7.4.12-alpine
+    networks:
+      - text-grid-network
+    
+  celery:
+    build:
+      context: .
+      dockerfile: ./docker/local/django/Dockerfile
+    command: /start-celeryworker
+    volumes:
+      - .:/app
+    env_file:
+      - ./.envs/.local/.django
+      - ./.envs/.local/.postgres
+    depends_on:
+      - postgres
+      - redis
+      - mailhog
+    networks:
+      - text-grid-network
+
+  flower:
+    build:
+      context: .
+      dockerfile: ./docker/local/django/Dockerfile
+    command: /start-flower
+    ports: 
+      - "5555:5555"
+    volumes:
+      - flower_data:/data
+    env_file:
+      - ./.envs/.local/.django
+      - ./.envs/.local/.postgres
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - text-grid-network
+
   nginx:
     build:
       context: .
@@ -71,3 +113,4 @@ volumes:
   media_volume:
   local_postgres_data: {}
   local_postgres_data_backup: {}
+  flower_data: {}

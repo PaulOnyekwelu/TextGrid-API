@@ -25,6 +25,12 @@ show-logs-mailhog:
 show-logs-nginx:
 	docker compose -f local.yml logs nginx
 
+show-logs-celery:
+	docker compose -f local.yml logs celery
+
+show-logs-flower:
+	docker compose -f local.yml logs flower
+
 makemigrations:
 	docker compose -f local.yml run --rm api python manage.py makemigrations
 
